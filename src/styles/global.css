@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  /* Sage & Soft Pink Palette */
+  --color-cream: #F8F6F0;
+  --color-paper: #FBF9F3;
+  --color-sage: #A8BFA8;
+  --color-sage-light: #C8D8C8;
+  --color-sage-dark: #7A9A7A;
+  --color-pink: #E8C4C4;
+  --color-pink-light: #F2DEDE;
+  --color-pink-dark: #C49A9A;
+  --color-ink: #4A4A4A;
+  --color-ink-light: #7A7A7A;
+  --color-ink-faint: #B0A8A0;
+
+  /* Fonts */
+  --font-handwriting: "Playfair Display", serif;
+  --font-body: "Quicksand", sans-serif;
+
+  /* Animations */
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-8px) rotate(1deg);
+    }
+  }
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-handwriting);
+  }
+
+  ::selection {
+    background-color: var(--color-sage-light);
+    color: var(--color-ink);
+  }
+}
+
+/* Custom scrollbar */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-sage-light);
+    border-radius: 999px;
+  }
+}
+
+/* Washi tape effect - regular CSS class (not @utility, pseudo not supported) */
+.washi-tape {
+  position: relative;
+}
+
+.washi-tape::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 60px;
+  height: 18px;
+  background: var(--color-sage-light);
+  opacity: 0.7;
+  z-index: 10;
+}
+
+/* Notebook line pattern */
+@utility notebook-lines {
+  background-image: repeating-linear-gradient(transparent,
+      transparent 31px,
+      var(--color-sage-light) 31px,
+      var(--color-sage-light) 32px);
+  background-position-y: 8px;
+}
